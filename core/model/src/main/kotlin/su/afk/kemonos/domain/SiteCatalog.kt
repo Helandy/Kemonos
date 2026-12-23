@@ -228,8 +228,8 @@ object SiteCatalog {
             mediaHosts = SiteMediaHosts(
                 /** превью: img.cum.st/thumbnail/{sha256}/preview.webp */
                 imageHostPrefix = "img",
-                /** файлы: e1.cum.st/media/{sha256}/{variant} */
-                fileHostPrefix = "e1",
+                /** файлы: cdn.cum.st/media/{sha256}/{variant} */
+                fileHostPrefix = "cdn",
                 creatorImageHost = CreatorImageHost.IMAGE,
             ),
             mediaUrlScheme = MediaUrlScheme.DIRECT,
