@@ -22,7 +22,11 @@ fun DependencyHandlerScope.implementation(dep: Any) = add("implementation", dep)
 fun DependencyHandlerScope.ksp(dep: Any) = add("ksp", dep)
 
 extensions.configure<LibraryExtension>("android") {
-    compileSdk = libs.findVersion("compileSdk").get().requiredVersion.toInt()
+    compileSdk {
+        version = release(libs.findVersion("compileSdk").get().requiredVersion.toInt()) {
+            minorApiLevel = libs.findVersion("compileSdkMinor").get().requiredVersion.toInt()
+        }
+    }
 
     defaultConfig {
         minSdk = libs.findVersion("minSdk").get().requiredVersion.toInt()
